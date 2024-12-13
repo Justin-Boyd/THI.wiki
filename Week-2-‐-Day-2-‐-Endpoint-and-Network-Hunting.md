@@ -1,69 +1,102 @@
 # Endpoint Threat Hunting
 
-
+In endpoint threat hunting, the objective is not to find known threats but to uncover subtle, unrusual activities that may indicate a compromise. Hunters look for:
+* System misconfigurations: Settings that may have been incorrectly configured or tampered with, leaving the system vulnerable to attacks.
+* Potential backdoors: Hidden configuration or software attackers might use to re-enter the network.
+* Deviations from the baseline: Any activity or configuration that strays from the established baseline for systems, applications, and networks.
 
 ## System Misconfigurations
 
-
+System misconfigurations refer to incorrect or suboptimal settings within a system's software or hardware configurations, which can inadvertently expose the system to security vulnerabilities. These configurations often deviate from industry best practices or security guidelines, leaving systems susceptible to unauthorized access, data breaches, and other cyberattacks. Misconfigurations can arise from default settings that are not secured, incomplete setups, or errors in configuration changes. They can also indicate that a system may have already been compromised.
 
 ## Misconfiguration Examples
 
+Unusual User Account Privileges
+* Creation of new user accounts with administrative privileges.
+* Unexpected elevation of existing user accounts to higher privileges.
 
+Open Ports and Services
+* Unnecessary services running on the system that are not required for its operation.
+* Open ports not required for the system's function, especially common exploit targets like Telnet or RDP.
+
+Disabled Security Software
+* Antivirus or intrusion detection systems that have been turned off or uninstalled.
+* Firewalls that are turned off without a documented reason.
+
+Unexpected Scheduled Tasks or Cron Jobs
+* Tasks that execute payloads or scripts at unusual times.
+* Cron jobs that contact external IP addresses or domains not recognized by the organization.
 
 ## Potential Backdoors
 
-
+Backdoors are not always traditional malware; they can come in the form of services, user accounts, or scheduled tasks, providing covert access.
+* Services: Legitimate system or network services can be manipulated or mimicked to act as backdoors.
+* User accounts: Unauthorized user accounts, often with elevated privileges, can be backdoors.
+* Scheduled tasks: Scheduled tasks can be created to execute malicious programs or scripts at specific times, acting as backdoors by enabling periodic unauthorized access.
 
 ## Hidden Users
 
-
+In Windows operating systems, user accounts with a dollar sign ('$') appended to their names are considered hidden. These accounts do not appear in the standard user management interfaces, making them less likely to be noticed by users and administrators. Attackers often exploit this feature to create hidden user accounts, enabling them to maintain persistent access to a compromised system without drawing attention.
 
 ## Finding Hidden Users
 
-
+Detection of hidden user accounts requires more robust system audits, log analysis, and advanced commands:
+* System Audits: Some scripts and third-party tools for auditing user accounts can easily detect hidden accounts.
+* Log Analysis: Log entries may indicate the creation of new user accounts or the unexpected use of unfamiliar accounts.
+* Advanced Commands: Advanced system management commands like Get-WmiObject -Class Win32_UserAccount can list accounts hidden from the Windows interface and simpler commands like net user.
 
 ## Mix in User and Service Accounts
 
-
+Another potential indication of compromised accounts is an operational mix between user and service accounts on a system. A service account is a specialized user account created to run a computer system's services, applications, or processes. In contrast to personal user accounts, service accounts-such as NT Authority-are not intended for interactive login. However, when attackers exploit services to gain access, the access they obtain might be that of a service account. Then, if they escalate privileges and attempt to create a backdoor, they might start services using user accounts.
 
 ## Remote Management
 
-
+Remote services, such as RDP and VNC, are designed to allow users and administrators to access and manage systems remotely. While these services offer significant convenience and efficiency for legitimate users, attackers can also use them. When systems are compromised, attackers often enable remote management features that are not supposed to be enabled or install additional software to escalate from command-line access to a graphical user interface.
 
 ## Remote Management Software Abuse
 
-
+While the following are legitimate software, attackers have been known to use them to access systems remotely:
+* TeamViewer is a popular third-party remote access software widely used for remote support, remote access, and online meetings.
+* Similar to TeamViewer, AnyDesk is another remote desktop software that provides easy access to remote computers.
+* Often used by IT support and for remote corporate network access, Ammyy Admin has also been leveraged in malicious campaigns, including notable instances where attackers distribute malware through the software's official website.
 
 ## Security Software Tampering
 
-
+When attackers compromise a system, one of their first objectives often includes neutralizing security measures to avoid detection and sustain access; this can be achieved by shutting down security services or configuring exclusions within these services.
+* Security service shutdown: Attackers may attempt to disable or terminate security software processes, such as antivirus programs, intrusion detection systems, or firewalls, to evade detection.
+* Adding exclusions: Malicious actors might configure security tools to ignore certain files or directories, creating blind spots where malicious activities can occur undetected.
 
 ## Addressing Security Software Tampering
 
 | Aspect | Shutdown | Exceptions |
 | :--- | :--- | :--- |
-| Detection |  |  |
-| Prevention |  |  |
+| Detection | Monitor for unexpected security service shutdowns or failures, which could indicate malicious activity. | Regularly review and audit the exclusion settings in security tools to ensure they haven't been manipulated. |
+| Prevention | Implement tamper protection features and secure service configurations to resist unauthorized changes. | Restrict the ability to modify exclusion settings to trusted administrators and employ role-based access controls. |
 
 ## Deviations From the Baseline
 
-
+A baseline in cybersecurity refers to the standard state of system and network activities, ijncluding approved software, user behaviors, and traffic patterns. When threat hunting, deviations from this established baseline can indicate potential compromises.
 
 ## Deviation Examples on Endpoints
 
-
+* Unapproved software installation: The presence of software not allowed by the organization's policy can suggest a breach of security policies or an active compromise, potentially leading to unauthorized access or data exfiltration.
+* Outdated software versions: Running outdated or unsupported versions of software can expose vulnerabilities that have been patched in newer releases, making the system an easy target for attackers exploiting known flaws.
 
 ## General Strategies to Prevent Misconfigurations
 
-
+To mitigate the risk of prolonged unnoticed misconfigurations, the following measures can be implemented:
+* Regular audits: Conduct periodic security audits and assessments to identify and rectify misconfigurations, ensuring alignment with security best practices.
+* Configuration management tools: Utilize configuration management and automation tools to enforce and maintain desired configuration states across systems and networks.
+* Continuous monitoring and alerting: Implement continuous monitoring solutions with robust alerting mechanisms to detect unauthorized changes in system configurations that could indicate a breach or vulnerability.
 
 ## Consider the Real World Scenario
 
-* 
+* How can BrightWash Manufacturing prevent subtle misconfigurations in system settings that can indicate a more significant security threat from being overlooked in routine security checks?
+* How can hidden accounts in BrightWash Manufacturing be systematically uncovered, considering they might have thousands of systems?
 
 ## Knowledge Check
 
-a
+How are hidden user accounts often denoted in Windows systems?
 
 A. By appending a '#' symbol to the username.
 
@@ -79,7 +112,7 @@ D. By using a special font.
   </pre>
 </details>
 
-a
+Which of the following might be a sign of system compromise?
 
 A. A scheduled task checking for software updates.
 
@@ -95,7 +128,7 @@ D. Logs of users logging in during working hours.
   </pre>
 </details>
 
-a
+Regular audits and configuration management tools can help combat system misconfigurations.
 
 <details><summary>Answer</summary>
   <pre>
@@ -105,69 +138,104 @@ a
 
 ## Summary
 
-
+* Endpoint threat hunting identifies subtle signs of compromise by examining system misconfigurations, potential backdoors, and deviations from the established baseline.
+* System misconfigurations, such as open ports and disabled security software, may indicate a compromised system.
+* Potential backdoors can be created using manipulated services, unauthorized user accounts, or malicious scheduled tasks.
+* Hidden user accounts in Windows can be denoted with a '$' symbol, requiring advanced commands for detection.
+* The mix of user and service accounts and the abuse of remote management software can indicate a compromised system.
+* Security software tampering by attackers involves disabling security services or adding exclusions to evade detection.
+* Deviations from the cybersecurity baseline, such as unapproved software installations or outdated software versions, can signal potential security issues. 
+* Combating misconfigurations involves regular audits, configuration management tools, and continuous monitoring to detect and address unauthorized changes.
 
 # Network Threat Hunting
 
-
+Network threat hunting and endpoint threat hunting are complementary practices that together establish the organizational security posture:
+* Endpoint threat hunting offers a micro view, focusing on the finer details of endpoint behaviors to uncover threats that have bypassed perimeter defenses.
+* Network threat hunting provides a macro view of the organizational security landscape, focusing on external communication and internal network traffic to detect threats.
 
 ## Network vs Endpoint Threat Hunting
 
 | Aspect | Network Threat Hunting | Endpoint Threat Hunting |
 | :--- | :--- | :--- |
-| Focus |  |  |
-| Data Sources |  |  |
-| Objective |  |  |
+| Focus | Concentrates on monitoring and analyzing network traffic, logs, and flows to identify malicious activities. | Focuses on the activities and behaviors occurring on individual hosts or endpoints, such as workstations and servers. |
+| Data Sources | Utilizes data from firewalls, IDS/IIPS, network traffic, and packet analysis tools. | Relies on endpoint detection and response (EDR) tools, system and application logs, and antivirus software. |
+| Objective | Aims to identify lateral movements, command and control (C2) communication, and exfiltration attempts within network traffic. | Seeks to detect malicious processes, file modifications, registry changes, and memory exploits on individual systems. |
 
 ## Benefits of Combining Network and Endpoint Hunting
 
-
+* Comprehensive coverage: Combining network and endpoint threat hunting offers a 360-degree view of the threat landscape, ensuring no aspect of a potential attack is overlooked.
+* Depth and breadth of analysis: Network hunting provides breadth by scanning wide network areas, while endpoint hunting offers depth with detailed scrutiny of individual systems.
+* Enhanced detection capabilities: Leveraging both hunting methodologies enriches detection capabilities, allowing for the identification of complex multi-stage attacks that span across network and endpoint layers.
 
 ## C2 Communication
 
-
+Command and control (C2) communication refers to methods attackers use to remotely control compromised systems or networks within a target's infrastructure. This remote communication is an inseparable part of the cyberattack process, allowing attackers to issue commands, extract data, and manage malware within the infected environment.
 
 ![C2 Communication](https://github.com/Justin-Boyd/THI/blob/main/Images/Weeks/Week2/C2%20Communication.png)
 
 ## C2 Communication Characteristics
 
-
+C2 communication can take place using many networking protocols; however, regardless of the communication protocol used, most C2 communication share certain common characteristics:
+* Obfuscation: C2 traffic often employs encryption, data encoding, or mimicry of legitimate protocols to avoid detection by network monitoring tools.
+* Low and slow data exfiltration: C2 channels may transfer data in small, irregular bursts to evade data loss prevention (OLP) systems and network anomaly detectors.
+* Dynamic domain generation: Some C2 infrastructures use algorithmically generated domain names to frequently change the location of C2 servers, complicating blacklist efforts.
 
 ## Communication Flow
 
-
+To understand how to detect C2. communications, it's important to understand how it is established.
+1. A malware establishes a foothold on the victim's system and performs initial reconnaissance.
+2. The compromised system sends periodic signals (beacons) to the C2 server, indicating its command readiness.
+3. The beacons mimic legitimate traffic and may use jitter to vary communication intervals.
+4. The C2 servers respond with commands, updates, or data exfiltration tasks.
+5. The system executes the received commands, including spreading laterally, downloading additional payloads, or conducting malicious activities.
 
 ## Tunneling for C2 Communications
 
-
+Adversaries often utilize tunneling to protect the C2 communication from being detected. For this, they will use more specific protocols such as SSH, SSL/TLS, and IPSec. While these protocols are intended for creating legitimate tunnels, such as VPN, they can also be used to securely and covertly move data across a network by embedding its packets within the packets of another protocol not designed with tunneling in mind.
 
 ## Common Protocols Used for C2 Tunneling
 
-
+C2 channels can be established using various methods, including direct connections, social media channels, covert channels (e.g., DNS or HTTP), and encrypted communications to evade detection. The presence of C2 communications within a network is a clear indicator of a breach, and often, the C2 mechanism utilized reflects the level of sophistication of the threat actor.
 
 ## Advantages of HTTP and DNS in C2 Communications
 
-
+* Ubiquity and legitimacy: HTTP and DNS .are fundamental to normal web and internet operations, making their traffic common and less likely to raise suspicion.
+* Stealth: The commonality of HTTP and DNS allows C2 traffic to blend in with legitimate traffic, reducing the likelihood of detection even in high volumes.
+* Reliability: The critical nature of HTTP and DNS ensures that these services are always available, providing a dependable communication channel for attackers.
+* Firewall evasion: Most organizations allow HTTP and DNS traffic through their firewalls, providing an easy path for C2 communications to bypass security measures.
+* High adaptability: Both protocols are highly flexible, allowing attackers to blend C2 traffic with legitimate traffic, making detection more challenging.
 
 ## Detection and Response
 
-
+Identifying and disrupting C2 communications is essential for mitigating ongoing cyberthreats. This can impede the attacker's ability to carry out further malicious activities, thereby limiting the damage. To detect C2 communications, monitoring network traffic for unusual patterns and analyzing outbound connections is necessary. Once detected, blocking C2 traffic, isolating affected systems, and eradicating related malware are essential to neutralizing the threat.
 
 ## Approach to C2 Detection
 
-
+Using the example of DNS tunneled C2 communication, the following detection methods can be applied:
+* Anomaly detection: Monitors for unusual outbound network traffic patterns, such as atypical volumes, destinations, or times, which could indicate C2 activity.
+* DNS monitoring: Keeps an eye on DNS query patterns for irregularities, such as high volumes of requests to unusual domains or repetitive queries that could signal algorithmically generated domains.
+* Beaconing detection: Identifies regular, periodic communication to external servers, a common sign of beaconing used by malware to maintain contact with C2 servers.
+* Traffic content analysis: Examines network traffic content for known malicious indicators or anomalies in protocol usage, such as HTTP requests with non-standard headers or unusual POST data.
 
 ## Tunneling Tools
 
+Over time, many open-source projects were created to allow for the tunneling of information; some of the well-known ones include:
+* iodine: This tool allows the encapsulation of 1Pv4 data within DNS queries and responses.
+* Socat: A command-line-based utility that establishes two bidirectional byte streams and transfers data between them.
+* Chisel: A fast TCP/UDP tunnel transported over HTTP, secured via SSH.
+* ReGeorg: A successor to a project called Georg, a web shell tunneling tool that turns a web shell into a pseudo-VPN.
+* DNSCat2: A tool designed to create an encrypted C2 channel over the DNS protocol.
 
+Understanding how these tools work can improve your grasp of potential attacks and how to detect them.
 
 ## Consider the Real World Scenario
 
-* 
+* In case of limited resources, what considerations might BrightWash Manufacturing make when prioritizing between network and endpoint hunting?
+* How can familiarity with tools utilized by attackers benefit BrightWash Manufacturing and enhance the team's threat-hunting capabilities?
 
 ## Knowledge Check
 
-a
+Which of the following is a benefit of combining network and endpoint hunting?
 
 A. Reduced need for security tools.
 
@@ -183,7 +251,7 @@ D. Lowered IT operational costs.
   </pre>
 </details>
 
-a
+Why are HTTP and DNS preferred by attackers for establishing C2 communications?
 
 A. Because these protocols are rarely monitored by security tools.
 
@@ -199,17 +267,22 @@ D. Because they are the only protocols that support encryption.
   </pre>
 </details>
 
-a
+Network threat hunting is solely concerned with the external perimeter of the network.
 
 <details><summary>Answer</summary>
   <pre>
-  False - 
+  False - Network threat hunting also focuses on internal network traffic to detect threats.
   </pre>
 </details>
 
 ## Summary
 
-
+* Network threat hunting provides a macro view of security, focusing on network traffic to identify threats, while endpoint hunting offers a micro view on individual hosts.
+* Combining network and endpoint hunting ensures comprehensive coverage, depth, and breadth of analysis, enhancing the detection of complex attacks.
+* C2 communications involve methods used by attackers to remotely control compromised systems, often employing obfuscation and tunneling to evade detection.
+* Techniques like anomaly detection, DNS monitoring, beaconing detection, and traffic content analysis are crucial in identifying C2 communications.
+* HTTP and DNS are preferred by attackers for C2 due to their ubiquity, legitimacy, and ability to evade standard firewall configurations.
+* Open-source tools like iodine, Chisel, DNSCat2, and others play a significant role in understanding C2 communications.
 
 # C2 Communication with iodine
 
