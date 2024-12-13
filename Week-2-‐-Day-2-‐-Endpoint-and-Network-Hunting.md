@@ -467,3 +467,19 @@ D. Using a company-approved application.
   <pre>
   C
   </pre>
+
+UEBA only applies to cybersecurity and has no utility beyond security defenses.
+
+<details><summary>Answer</summary>
+  <pre>
+  False - UEBA extends into various domains like fraud detection, regulatory compliance, and insider threat programs.
+  </pre>
+
+## Summary
+
+* User and entity behavior analytics (UEBA) leverages advanced analytics, including machine learning and statistical algorithms, to monitor and analyze user and entity behavior within a network, aiming to detect anomalies indicative of security threats.
+* UEBA focuses on behavioral profiling to establish baseline behaviors, anomaly detection to identify unusual activities, and contextual analysis to enhance threat detection accuracy.
+* Behavioral anomalies that UEBA can detect include unusual access times, geographic irregularities, excessive file downloads, and anomalous application use, which may suggest insider threats or compromised accounts.
+* Integrating UEBA into existing security infrastructures, such as SIEM, EDR, and XOR solutions, provides early threat detection, reduces false positives, and effectively mitigates insider threats, thereby enhancing overall security posture.
+* UEBA products like Rapid? lnsightlDR, Splunk User Behavior Analytics, and Aruba Introspect integrate UEBA capabilities with other security functionalities to offer comprehensive threat detection and response solutions.
+* Beyond cybersecurity, UEBA's analytical capabilities find applications in fraud detection, regulatory compliance, and insider threat programs, highlighting its versatility across different organizational domains.
