@@ -51,7 +51,7 @@ Another potential indication of compromised accounts is an operational mix betwe
 
 ## Remote Management
 
-Remote services, such as RDP and VNC, are designed to allow users and administrators to access and manage systems remotely. While these services offer significant convenience and efficiency for legitimate users, attackers can also use them. When systems are compromised, attackers often enable remote management features that are not supposed to be enabled or install additional software to escalate from command-line access to a graphical user interface.
+Remote services, such as RDP and VNC, are designed to allow users and administrators to access and manage systems remotely. While these services offer significant convenience and efficiency for legitimate users, attackers can also use them. When systems are compromised, at tackers often enable remote management features that are not supposed to be enabled or install additional software to escalate from command-line access to a graphical user interface.
 
 ## Remote Management Software Abuse
 
@@ -286,59 +286,67 @@ Network threat hunting is solely concerned with the external perimeter of the ne
 
 # C2 Communication with iodine
 
-
+iodine is a high-performance tool that enables the creation of a DNS tunnel to transmit data over DNS queries and responses, effectively bypassing network firewalls and filters that do not scrutinize DNS traffic closely. iodine leverages the capabilities of the DNS protocol to transport non-DNS traffic by encapsulating data within DNS query and response packets.
 
 ## iodine for DNS Tunneling
 
-
+iodine operates on a client-server model where the server is set up with a public DNS name and the client initiates the tunnel. The client encodes outgoing data into the DNS query payload, utilizing various DNS record types for data transmission. The encoded queries are routed through standard DNS pathways, leveraging the ubiquitous nature of DNS traffic to avoid detection. Upon receipt, the iodine server decodes the queries, retrieves the data, and can send back responses within DNS response packets.
 
 ## Setting Up an iodine Server
 
-
+1. Register a unique domain or subdomain to be used exclusively for the DNS tunnel.
+2. Configure the domain's DNS settings to delegate a subdomain to the iodine server; this involves setting an NS (Name Server) record pointing to the server's IP address.
+3. Install iodine software from the official repository or source code on the intended server.
+4. Run the iodine server with the command iodined -f -c -P <password> <tunnel IP> <your subdomain> where <password> is a secure password for the tunnel, <tunnel IP> is an internal IP address for the tunnel interface, and <your subdomain> is the delegated subdomain.
 
 ## Running the iodine Client
 
-
+iodine must be installed on the client device before it can be run. This can be done through the package manager on Linux or macOS or by downloading the software from the repository for Windows. Run the iodine client with the command iodine -f -P <password> <server domain> where <password> is the same secure password used on the server side and <server domain> is the full domain name of your iodine server.
 
 ## Tunneled Traffic in Wireshark
 
-
+From a hunter's perspective, identifying C2 traffic created using iodine would include looking for the following:
+* Lengthy subdomains
+* Increased query frequency
+* Encoded data
+* Destination domain consistency
 
 ## Subdomain Length
 
-
+iodine packets often feature unusually long subdomain strings as the data payload is encoded within these subdomains. Look for DNS queries with extensive subdomain lengths that stand out from typical DNS requests.
 
 ![Subdomain Length](https://github.com/Justin-Boyd/THI/blob/main/Images/Weeks/Week2/Subdomain%20Length.png)
 
 ## Query Frequency
 
-
+A higher than normal frequency of DNS requests to a specific domain or subdomain can indicate active DNS tunneling. iodine's operation necessitates continuous communication between the client and server, leading to a noticeable increase in DNS traffic.
 
 ![Query Frequency](https://github.com/Justin-Boyd/THI/blob/main/Images/Weeks/Week2/Query%20Frequency.png)
 
 ## Encoded Data
 
-
+The 'Data' section of the DNS queries and responses may contain encoded information, often appearing as a series of non-standard characters or patterns. This encoding is a method used to covertly transfer tunnel data.
 
 ![Encoded Data](https://github.com/Justin-Boyd/THI/blob/main/Images/Weeks/Week2/Encoded%20Data.png)
 
 ## Destination Domain Consistency
 
-
+DNS requests in tunneling traffic consistently target the same domain configured for the iodine server. This repeated domain in the queries indicates DNS tunneling activity; domain names are typically cached to improve performance.
 
 ![Destination Domain Consistency](https://github.com/Justin-Boyd/THI/blob/main/Images/Weeks/Week2/Destination%20Domain%20Consistency.png)
 
 ## Adapting for Other Tools
 
-
+Adversaries may use iodine, which uses the DNS protocol to tunnel traffic, and conceal their activities. However, they may also utilize other tools and protocols, such as HTTPS and ICMP, to disguise their actions. When employing protocols like DNS or HTTP for tunneling, specific anomalies may be detected. However, while DNS tunneling will show distinct anomalies and HTTP traffic will display different ones, they will still appear as anomalies.
 
 ## Consider the Real World Scenario
 
-* 
+* If the attackers used a customized version of iodine, what specific patterns or anomalies should the hunting team look for in BrightWash Manufacturing's network traffic to identify potential DNS tunneling?
+* What security measures and practices should BrightWash Manufacturing consider to protect against tunneling with protocols other than DNS, such as SSH, HTTPS, and ICMP?
 
 ## Knowledge Check
 
-a
+Which of the following is a sign of DNS tunneling activity?
 
 A. Decreased frequency of DNS requests.
 
@@ -354,7 +362,7 @@ D. Lack of encoded data sections in DNS queries.
   </pre>
 </details>
 
-a
+Which characteristic of iodine packets often stands out in DNS traffic analysis?
 
 A. Start subdomain lengths.
 
@@ -370,7 +378,7 @@ D. Targeting of known domains.
   </pre>
 </details>
 
-a
+The principles of detecting DNS tunneling can be adapted to uncover other forms of tunneling, such as SSH and HTTPS.
 
 <details><summary>Answer</summary>
   <pre>
@@ -380,39 +388,56 @@ a
 
 ## Summary
 
-
+* iodine is a high-performance tool that allows for DNS tunneling by encoding data into DNS queries and responses, effectively bypassing traditional network security measures.
+* Setting up iodine involves registering a unique domain, configuring DNS settings to delegate a subdomain to the iodine server, installing iodine software, and running the server with a secure password and tunnel IP.
+* The iodine client is run with a corresponding password and the server's domain name, establishing a tunnel for data transmission.
+* Detection of iodine DNS tunneling involves looking for lengthy subdomains, increased query frequency, encoded data in DNS queries, and consistent destination domain targeting.
+* The techniques for detecting DNS tunneling with iodine can be adapted to identify other tunneling methods by looking for similar anomalies and patterns in network traffic, regardless of the protocol used.
 
 # User and Entity Behavior Analytics (UEBA)
 
-
+User and entity behavior analytics (UEBA) is a cybersecurity process that uses advanced analytics to monitor and analyze the behavior of users and entities within a network. It leverages machine learning, data science, and statistical algorithms to detect anomalies that may indicate potential security threats.
 
 ## UEBA Main Aspects
 
-
+* Behavioral profiling: Establishes baseline behaviors for users and entities to identify deviations that could signal malicious activities.
+* Anomaly detection: Employs sophisticated analytics to pinpoint unusual actions, such as atypical access patterns or changes in user behavior, which could suggest insider threats, compromised accounts, or external attacks.
+* Contextual analysis: Integrates context from various data sources, enhancing threat detection accuracy by understanding the "why" behind certain activities.
 
 ## Behavior Anomalies
 
-
+Some examples of common UEBA anomalies include:
+* Unusual access times: Detecting logins at odd hours that deviate from a user's typical activity pattern, possibly indicating compromised credentials.
+* Geographic irregularities: Identifying access from geographically improbable locations within short time frames, suggesting account takeover attacks.
+* Excessive file downloads: An abnormal increase in the volume of file downloads or access was noted, which could signify data exfiltration attempts by an insider threat.
+* Anomalous application use: Spotting unusual application or system access that diverges from the established user behavior profile, potentially flagging a malicious insider or compromised account.
 
 ## Benefits of Integrating UEBA
 
-
+Integrating UEBA into threat hunting often presents several benefits to standard network and endpoint hunting:
+* Early threat detection: UEBA's behavioral analytics capabilities enable the early detection of threats by identifying deviations from established norms, often before traditional signature-based tools can.
+* Reduced false positives: The contextual insights provided by UEBA help reduce false positive alerts, allowing security teams to focus on genuine threats while improving operational efficiency.
+* Insider threat mitigation: UEBA excels in detecting the subtle indicators of insider threats, sruch as unusual access to sensitive data or atypical data transfer activities, safeguarding against one of the most challenging security risk.
 
 ## UEBA in Security Platforms
 
-
+UEBA is steadily making its way into modern security platforms, specifically SIEM, EDR, and XOR solutions. Some examples of UEBA products include:
+* Rapid7 lnsightlDR: Combines UEBA, SIEM, and EDR with Al capabilities to provide a unified approach to threat detection and response, focusing on reducing attacker dwell time and streamlining security operations.
+* Splunk User Behavior Analytics: Utilizes machine learning to detect user and machine behavior anomalies, integrating seamlessly with Splunk Enterprise Security to enhance threat detection and investigative workflows.
+* Aruba Introspect: Employs advanced AI-based analytics to provide actionable insights into user and lo T device actions, enhancing visibility and security across complex enterprise networks.
 
 ## UEBA Beyond Security
 
-
+UEBA isn't confined to cybersecurity defense; its analytical capabilities extend into various domains, providing invaluable insights and enhancing operational integrity across organizations. UEBA can also be used for fraud detection, regulatory compliance, and insider threat programs.
 
 ## Consider the Real World Scenario
 
-* 
+* How can UEBA's profiling and anomaly detection capabilities contribute to a more secure environment at BrightWash Manufacturing?
+* What indicators of compromise or potential attacks against BrightWash Manufacturing can be detected by applying UEBA, but are highly unlikely to be detected using any other approach?
 
 ## Knowledge Check
 
-a
+Which aspect of UEBA involves establishing baseline behaviors for users and entities?
 
 A. Anomaly detection
 
@@ -428,7 +453,7 @@ D. Statistical algorithms
   </pre>
 </details>
 
-a
+An example of a behavioral anomaly detected by UEBA might be:
 
 A. A scheduled software update.
 
@@ -442,15 +467,3 @@ D. Using a company-approved application.
   <pre>
   C
   </pre>
-</details>
-
-a
-
-<details><summary>Answer</summary>
-  <pre>
-  False - 
-  </pre>
-</details>
-
-## Summary
-
